@@ -42,6 +42,7 @@ The spike CLI (`spike/`) exercises the live Inflow API against your own account.
 
 **AI review.** `.github/workflows/review.yml` runs [PR-Agent](https://github.com/The-PR-Agent/pr-agent) on same-repo, non-draft PRs.
 It uses [Amazon Ergo 1.0](https://openrouter.ai/amazon/ergo-1.0) through OpenRouter.
+The PR review comment lists the model used under Agent run details.
 The `review` check passes only when PR-Agent returns zero findings and `no_concerns_found`. Push a commit to rerun it.
 The `ai-review-override` label bypasses AI review for the current head only. The workflow, `.github/scripts/review-gate.cjs`
 and `.pr_agent.toml` are read from `main`, so changes to them take effect after merge. The review gate design is in
