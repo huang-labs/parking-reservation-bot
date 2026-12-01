@@ -48,11 +48,7 @@ jobs:
         uses: The-PR-Agent/pr-agent@efdde4afe14aa401a3889012c7f3e9ef3081a430 # v0.49.0
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          # GLM 5.3 on Workers AI through the `pr-agent` AI Gateway (model set in .pr_agent.toml).
-          CLOUDFLARE_API_BASE: https://gateway.ai.cloudflare.com/v1/${{ secrets.CLOUDFLARE_ACCOUNT_ID }}/pr-agent/workers-ai/v1
-          CLOUDFLARE_API_KEY: ${{ secrets.PR_AGENT_CLOUDFLARE_TOKEN }}
-          # Skip the gateway cache so re-pushing an unchanged diff reruns inference.
-          LITELLM__EXTRA_HEADERS: '{"cf-aig-skip-cache": "true"}'
+          OPENROUTER__KEY: ${{ secrets.PR_AGENT_OPENROUTER_API_KEY }}
           # Read review policy from the trusted default branch, never the PR branch.
           PR_AGENT_CONFIG_BRANCH: ${{ github.event.repository.default_branch }}
           CONFIG__USE_GLOBAL_SETTINGS_FILE: 'false'

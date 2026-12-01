@@ -36,6 +36,7 @@ Out of scope: Alta early-morning (Honk), date ranges, cross-resort fallback list
 | Storage | D1 = system of record. Durable Objects (SQLite) = live coordination. No KV. |
 | Stack | TypeScript, Workers (Paid plan, owner's account), grammY, Drizzle (D1), Vitest + `@cloudflare/vitest-pool-workers`. |
 | Environments | Production only. GitHub Actions deploys every push to `main`. PRs run tests and AI review only. Tests never hit live Inflow. |
+| AI review | PR-Agent uses Amazon Ergo 1.0 through OpenRouter on same-repo, non-draft PRs. The workflow and model policy come from `main`, so provider changes take effect after merge. See [CI/CD](../README.md#cicd) for the review gate and secret. |
 | Time | All dates/times in `America/Denver`. Dates stored as `YYYY-MM-DD`. |
 | Retention | Expired/cancelled watches + events purged after 90 days. Bookings kept until `/logout`. |
 | Order of work | **Spike first** (§9). Nothing else is built until it passes. |

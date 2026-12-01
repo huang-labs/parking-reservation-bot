@@ -5,7 +5,7 @@ A Telegram bot that books freed-up Inflow parking at Alta, Brighton and Solitude
 ## Production is the only environment
 
 - Merging to `main` deploys to production (`.github/workflows/ci.yml`): D1 migrations apply, then the Worker deploys. There is no preview or staging. A merged bug acts on real Inflow accounts with real saved cards.
-- PRs run `test` (typecheck, tests, review-gate tests, Worker build) and `review` (PR-Agent on GLM 5.3). Review policy (`.pr_agent.toml`, `review.yml`) is read from `main`, so changes to it take effect only after merge.
+- PRs run `test` (typecheck, tests, review-gate tests, Worker build) and `review` (PR-Agent). Review policy (`.pr_agent.toml`, `.github/workflows/review.yml`) is read from `main`, so changes to it take effect only after merge. See [CI/CD](README.md#cicd) for the review provider and secret.
 - Migrations apply before the new code is live: keep each one backward compatible with the currently deployed Worker. Durable Object class changes also need a new `migrations` tag in `wrangler.jsonc`.
 - Tests run against fakes (`test/fakes.ts`) in the Workers runtime. The live Inflow API is exercised only through `spike/` on the owner's account, with their go-ahead for that run.
 

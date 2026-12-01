@@ -1,13 +1,12 @@
 # The official Action reads this policy from the trusted default branch.
-# Every review uses GLM 5.3 on Workers AI through the shared `pr-agent` AI Gateway;
-# the workflow supplies the endpoint and token.
+# Every review uses Amazon Ergo 1.0 through OpenRouter.
 [config]
-model = "cloudflare/@cf/zai-org/glm-5.3"
-model_weak = "cloudflare/@cf/zai-org/glm-5.3"
-model_reasoning = "cloudflare/@cf/zai-org/glm-5.3"
+model = "openrouter/amazon/ergo-1.0"
+model_weak = "openrouter/amazon/ergo-1.0"
+model_reasoning = "openrouter/amazon/ergo-1.0"
 fallback_models = []
-# LiteLLM has no reasoning metadata for this model; opt it in explicitly.
-additional_reasoning_effort_models = ["cloudflare/@cf/zai-org/glm-5.3"]
+# Ensure PR-Agent forwards the configured reasoning effort to OpenRouter.
+additional_reasoning_effort_models = ["openrouter/amazon/ergo-1.0"]
 custom_model_max_tokens = 131072
 max_model_tokens = 131072
 # Completion allowance includes reasoning as well as the final review.
